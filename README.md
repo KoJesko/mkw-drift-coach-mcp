@@ -2,7 +2,7 @@
 
 An MCP server that coaches your Mario Kart Wii driving **while you drive**: soft drifts, delayed drifts, mini-turbo timing, low tricks and cuts. It reads the running game's memory, never changes it, and stays silent in online races.
 
-**Works with:** Linux and Wheel Wizard's native Retro Rewind build. Tested on bikes in time trials and battle mode. Karts, Windows and Dolphin are not tested yet.
+**Works with:** Linux and Wheel Wizard's native Retro Rewind build. Tested on inside drifting bikes in time trials and battle mode. Outside drifting karts and bikes, inside drifting modded karts, and Windows and Dolphin are not tested yet.
 
 ## Fair use
 
