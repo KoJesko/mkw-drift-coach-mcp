@@ -17,7 +17,7 @@ You are welcome to add and open PRs for other strats you find out about for coac
 
 The license requires this too: using this project to cheat breaks its terms.
 
-If people abuse this MCP, I will remove it from GitHub. Please do not ruin that for me trying to help others play better.
+If people abuse this MCP, **I will remove it from GitHub.** Please do not ruin that for me trying to help others play better. Using this is for teaching, not abusing the system.
 
 ## Setup
 
