@@ -34,6 +34,8 @@ To record, run the coach and drive the strat, or watch a ghost replay that does 
 
 **Exception for failures:** using an AI driver in a non-restrictive environment is always allowed if it helps find a failure.
 
+**Another exception:** I am open to AI use to help players use this MCP to coach themselves on how to perform an impossible shortcut that can potentially be pulled off.
+
 Please give all possible examples you can of failures. They show where the limit is between making it and missing it.
 
 ## Add a strat
