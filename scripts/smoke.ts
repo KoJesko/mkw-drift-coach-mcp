@@ -1,0 +1,20 @@
+// Starts the built server like a client would. Uses a throwaway data folder with two real recordings in it.
+import { strict as assert } from "node:assert"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import zlib from "node:zlib";
+import { Client } from "@modelcontextprotocol/client"; import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/client/stdio"; import { compact } from "../test/fixtures.js";
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mkw-coach-")); fs.mkdirSync(path.join(dir, "runs"));
+fs.writeFileSync(path.join(dir, "runs/20260101-000000.json.gz"), zlib.gzipSync(JSON.stringify(compact("gba-bc3-ghost"))));
+fs.writeFileSync(path.join(dir, "runs/20260102-000000.json.gz"), zlib.gzipSync(JSON.stringify(compact("grumble-volcano-ghost").slice(1000))));
+const client = new Client({ name: "smoke", version: "1.0.0" });
+await client.connect(new StdioClientTransport({ command: "node", args: ["dist/index.js"], env: { ...getDefaultEnvironment(), MKW_COACH_DATA: dir } }));
+const call = async (name: string, args: Record<string, unknown> = {}) => { const r = await client.callTool({ name, arguments: args }); assert.ok(!r.isError, `${name}: ${JSON.stringify(r.content)}`); return r.structuredContent as Record<string, any>; };
+const { tools } = await client.listTools(); assert.equal(tools.length, 10); assert.ok(tools.every(t => t.title && t.description && t.annotations));
+assert.equal((await call("mkw_list_runs")).total, 2);
+const r = (await call("mkw_review_run", { run_id: "20260101-000000" })).run; assert.equal(r.cuts.length, 3); console.error("review:", JSON.stringify(r).slice(0, 400));
+console.error("reference:", JSON.stringify(await call("mkw_use_as_reference", { run_id: "20260101-000000", name: "ghost" })));
+assert.equal((await call("mkw_set_plan", { strictness: "easy" })).default.strictness, "easy");
+const named = await call("mkw_set_plan", { track_name: "Grumble Volcano", skills: ["soft"] }); assert.deepEqual(named.tracks[0].plan.skills, ["soft"]); assert.equal(named.tracks[0].plan.strictness, "easy");
+const on = await call("mkw_start_coach"); assert.equal(on.coaching, true); assert.equal(on.problem, null); console.error("live:", on.game);
+assert.equal((await call("mkw_stop_coach")).coaching, false);
+assert.equal((await client.callTool({ name: "mkw_review_run", arguments: { run_id: "../../etc/passwd" } })).isError, true);
+assert.equal((await client.callTool({ name: "mkw_set_plan", arguments: { level: 9 } })).isError, true);
+await client.close(); fs.rmSync(dir, { recursive: true }); console.error("SMOKE TEST PASSED");
