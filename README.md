@@ -2,7 +2,7 @@
 
 An MCP server that coaches your Mario Kart Wii driving **while you drive**: soft drifts, delayed drifts, mini-turbo timing, low tricks and cuts. It reads the running game's memory, never changes it, and stays silent in online races.
 
-**Works with:** Linux and Wheel Wizard's native Retro Rewind build. Tested on inside drifting bikes in time trials and battle mode. Outside drifting karts and bikes, inside drifting modded karts, and Windows and Dolphin are not tested yet.
+**Works with:** Wheel Wizard's native Retro Rewind build (PAL), on Linux or Windows. Tested on Linux with inside drifting bikes in time trials and battle mode. Outside drifting karts and bikes, inside drifting modded karts, and Dolphin are not tested yet. On Windows it was tested in a Moonview Highway time trial against a ghost, with live cues.
 
 ## Fair use
 
@@ -24,6 +24,11 @@ If people abuse this MCP, **I will remove it from GitHub.** Please do not ruin t
     npm install && npm run build
 
 Then add it to any MCP client as a stdio server: `node /path/to/mkw-drift-coach-mcp/dist/index.js`
+
+- **Linux** plays cues with `pw-play` (PipeWire) or `paplay` (PulseAudio) and shows run summaries with `notify-send`.
+- **Windows** needs nothing else: it reads the game and plays cues through [koffi](https://koffi.dev) (installed with `npm install`; don't use `--omit=optional`), and shows run summaries as Windows notifications. Run the game normally, not as administrator, or the coach can't read it.
+
+Runs, plans and your own sounds are kept in `~/.local/share/mkw-drift-coach` on Linux and `%LOCALAPPDATA%\mkw-drift-coach` on Windows. Set `MKW_COACH_DATA` to use another folder.
 
 Ask for things like "start the coach", "on this track only coach soft drifts", "ease up", or "how did that run go?".
 
@@ -52,7 +57,7 @@ Ask for things like "start the coach", "on this track only coach soft drifts", "
 | sharp double beep | tell | one of them used nothing since, so it may be a shock |
 | "blue" | blue | a blue shell is homing in on you |
 
-To use a voice instead, put `<cue>.wav` files in `~/.local/share/mkw-drift-coach/sounds/`.
+To use a voice instead, put `<cue>.wav` files in the `sounds` folder of the data folder: `~/.local/share/mkw-drift-coach/sounds/` on Linux, `%LOCALAPPDATA%\mkw-drift-coach\sounds\` on Windows. On Windows the volume setting works on 8 or 16-bit PCM and float wavs; other wavs play at their own volume.
 
 ## Traffic (Moonview Highway)
 
@@ -84,7 +89,7 @@ Race a ghost, or watch its replay, with the coach running. After one full lap th
 
 ## Development
 
-`npm test` replays recorded runs from `fixtures/`. `npm run smoke` checks the built server. `npx tsx scripts/live.ts` runs the coach without an MCP client.
+`npm test` replays recorded runs from `fixtures/`. `npm run smoke` checks the built server. `npx tsx scripts/live.ts` runs the coach without an MCP client. `npx tsx scripts/attach.ts [seconds]` shows what the reader sees in the running game.
 
 ## License
 

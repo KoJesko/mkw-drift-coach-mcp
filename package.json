@@ -1,6 +1,6 @@
 {
   "name": "mkw-drift-coach-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "MCP server that coaches Mario Kart Wii drifts, low tricks and cuts live, by reading the running game",
   "license": "SEE LICENSE IN LICENSE",
@@ -31,5 +31,8 @@
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
+  },
+  "optionalDependencies": {
+    "koffi": "^3.5.1"
   }
 }

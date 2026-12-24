@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /** MCP server that coaches Mario Kart Wii driving live. stdio only: it has to run on the machine the game runs on. */
 import { McpServer } from "@modelcontextprotocol/server"; import { serveStdio } from "@modelcontextprotocol/server/stdio"; import * as z from "zod/v4";
-import { CUES } from "./coach.js"; import { learn } from "./corners.js"; import { PlanSchema, DEFAULT_PLAN } from "./plan.js"; import { LinuxRecompReader } from "./reader/linuxRecomp.js";
+import { CUES } from "./coach.js"; import { learn } from "./corners.js"; import { PlanSchema, DEFAULT_PLAN } from "./plan.js"; import { gameReader } from "./reader/index.js";
 import { notify } from "./notify.js"; import { earlyShare, eventsOf, review, speedClass, summarize } from "./review.js"; import { Session } from "./session.js"; import { Sounds } from "./sounds.js"; import { samePlace, Store } from "./store.js"; import type { Cut, Jump } from "./detect.js";
 
-if (process.platform !== "linux") { console.error("Only Linux with Wheel Wizard's native Retro Rewind build is supported so far."); process.exit(1); }
-const store = new Store(), sounds = new Sounds(`${store.dir}/sounds`), session = new Session(new LinuxRecompReader(), store, sounds);
+if (process.platform !== "linux" && process.platform !== "win32") { console.error("Only Linux and Windows with Wheel Wizard's native Retro Rewind build are supported so far."); process.exit(1); }
+const store = new Store(), sounds = new Sounds(`${store.dir}/sounds`), session = new Session(await gameReader(), store, sounds);
 session.onSummary = notify;
 const json = (v: object) => ({ content: [{ type: "text" as const, text: JSON.stringify(v, null, 2) }], structuredContent: v as Record<string, unknown> });
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -19,7 +19,7 @@ const status = () => {
 };
 
 function createServer(): McpServer {
-  const server = new McpServer({ name: "mkw-drift-coach-mcp-server", version: "0.1.0" });
+  const server = new McpServer({ name: "mkw-drift-coach-mcp-server", version: "0.2.0" });
   server.registerTool("mkw_start_coach", { title: "Start live coach", description: "Start watching the game and playing live audio cues while the player drives. It also saves every run longer than 10 seconds, and studies the ghost being raced (or a replay being watched): after one full lap it knows that ghost, recognizes it next time and coaches toward it. Reads the game's memory only, never changes it, and stays silent in online races. Works before the game is open.", inputSchema: z.strictObject({}), annotations: WRITE },
     async () => { session.start(); return json(status()); });
   server.registerTool("mkw_stop_coach", { title: "Stop live coach", description: "Stop watching the game and stop all cues. Saves the run in progress.", inputSchema: z.strictObject({}), annotations: WRITE },
