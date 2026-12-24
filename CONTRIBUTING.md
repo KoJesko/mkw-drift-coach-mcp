@@ -52,7 +52,7 @@ Take timing windows from recordings, not from guesses, and say how many tries th
 
 ## Add a platform
 
-Windows and Dolphin are not supported yet. Implement `GameReader` from `src/types.ts`; the rest of the code does not need to know where the data comes from. Only list a platform as supported once someone has driven with it.
+Dolphin is not supported yet and has additional latency, so using WiiCompiled is recommended for recording. Please use it if possible. Implement `GameReader` from `src/types.ts`; the rest of the code does not need to know where the data comes from. Only list a platform as supported once someone has driven with it.
 
 ## Using AI
 
