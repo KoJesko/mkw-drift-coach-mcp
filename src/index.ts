@@ -19,7 +19,7 @@ const status = () => {
 };
 
 function createServer(): McpServer {
-  const server = new McpServer({ name: "mkw-drift-coach-mcp-server", version: "0.1.0" });
+  const server = new McpServer({ name: "mkw-drift-coach-mcp-server", version: "0.2.0" });
   server.registerTool("mkw_start_coach", { title: "Start live coach", description: "Start watching the game and playing live audio cues while the player drives. It also saves every run longer than 10 seconds, and studies the ghost being raced (or a replay being watched): after one full lap it knows that ghost, recognizes it next time and coaches toward it. Reads the game's memory only, never changes it, and stays silent in online races. Works before the game is open.", inputSchema: z.strictObject({}), annotations: WRITE },
     async () => { session.start(); return json(status()); });
   server.registerTool("mkw_stop_coach", { title: "Stop live coach", description: "Stop watching the game and stop all cues. Saves the run in progress.", inputSchema: z.strictObject({}), annotations: WRITE },
