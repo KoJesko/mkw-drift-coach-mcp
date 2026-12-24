@@ -1,9 +1,10 @@
-/** Saved runs, references and track plans, under $XDG_DATA_HOME/mkw-drift-coach */
+/** Saved runs, references and track plans, under $XDG_DATA_HOME/mkw-drift-coach, or %LOCALAPPDATA%\mkw-drift-coach on Windows */
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import zlib from "node:zlib";
 import * as z from "zod/v4";
 import type { Reference } from "./corners.js"; import { DEFAULT_PLAN, PlanSchema, type Plan } from "./plan.js"; import type { TrafficBook } from "./traffic.js"; import type { MushroomSpot } from "./mushroom.js"; import type { Sample } from "./types.js";
 
-export const DATA_DIR = process.env.MKW_COACH_DATA ?? path.join(process.env.XDG_DATA_HOME ?? path.join(os.homedir(), ".local/share"), "mkw-drift-coach");
+const HOME_DATA = process.env.XDG_DATA_HOME ?? (process.platform === "win32" ? process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData/Local") : path.join(os.homedir(), ".local/share"));
+export const DATA_DIR = process.env.MKW_COACH_DATA ?? path.join(HOME_DATA, "mkw-drift-coach");
 type Point = [number, number, number];
 export interface TrackPlan { track: string; course: number; start: Point; plan: Plan }
 export interface Place { course: number; start: Point }

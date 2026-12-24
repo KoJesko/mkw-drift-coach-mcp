@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /** MCP server that coaches Mario Kart Wii driving live. stdio only: it has to run on the machine the game runs on. */
 import { McpServer } from "@modelcontextprotocol/server"; import { serveStdio } from "@modelcontextprotocol/server/stdio"; import * as z from "zod/v4";
-import { CUES } from "./coach.js"; import { learn } from "./corners.js"; import { PlanSchema, DEFAULT_PLAN } from "./plan.js"; import { LinuxRecompReader } from "./reader/linuxRecomp.js";
+import { CUES } from "./coach.js"; import { learn } from "./corners.js"; import { PlanSchema, DEFAULT_PLAN } from "./plan.js"; import { gameReader } from "./reader/index.js";
 import { notify } from "./notify.js"; import { earlyShare, eventsOf, review, speedClass, summarize } from "./review.js"; import { Session } from "./session.js"; import { Sounds } from "./sounds.js"; import { samePlace, Store } from "./store.js"; import type { Cut, Jump } from "./detect.js";
 
-if (process.platform !== "linux") { console.error("Only Linux with Wheel Wizard's native Retro Rewind build is supported so far."); process.exit(1); }
-const store = new Store(), sounds = new Sounds(`${store.dir}/sounds`), session = new Session(new LinuxRecompReader(), store, sounds);
+if (process.platform !== "linux" && process.platform !== "win32") { console.error("Only Linux and Windows with Wheel Wizard's native Retro Rewind build are supported so far."); process.exit(1); }
+const store = new Store(), sounds = new Sounds(`${store.dir}/sounds`), session = new Session(await gameReader(), store, sounds);
 session.onSummary = notify;
 const json = (v: object) => ({ content: [{ type: "text" as const, text: JSON.stringify(v, null, 2) }], structuredContent: v as Record<string, unknown> });
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
