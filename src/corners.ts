@@ -25,15 +25,22 @@ export interface Reference {
   ghost?: { id: string; frames: number; points: [number, number, number][] };
   skills?: Skill[];
 }
-/** Bikes known to share the inside-drift style: Bullet Bike, Mach Bike, Flame Runner */
-const INSIDE_DRIFT = [21, 22, 23];
+/**
+ * Inside-drift bikes that turn alike, so they can borrow each other's corners. Ids are the game's own vehicle numbers.
+ * Kept apart on purpose: for the same corner a Spear needs about 1.6x the drift turn of a Mach Bike (drift tightness 0.0108 vs 0.0164, and it is faster).
+ * Within a group the biggest gap is about 1.16x.
+ */
+const ALIKE = [
+  [21, 22, 23],   // Bullet Bike, Mach Bike, Flame Runner
+  [31, 32]        // Sneakster, Spear
+];
 const BORROWED_SLACK = 1;   // stick steps
 
 /** Best target for a vehicle: its own, or a similar bike's corners with extra slack. Jump times never carry over */
 export function pickReference(refs: Reference[], vehicle: number): Reference | null {
   const own = refs.find(r => r.vehicle === vehicle);
   if (own) return own;
-  const near = INSIDE_DRIFT.includes(vehicle) ? refs.find(r => INSIDE_DRIFT.includes(r.vehicle)) : undefined;
+  const alike = ALIKE.find(g => g.includes(vehicle)), near = alike && refs.find(r => alike.includes(r.vehicle));
   if (!near) return null;
   const need = Object.fromEntries(Object.entries(near.need).map(([k, v]) => [k, Math.min(7, v + BORROWED_SLACK)]));
   return { ...near, name: `${near.name} (different bike)`, need, jumps: [] };
