@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"; import { test } from "node:test";
 import { coached, compact, events, only, raw } from "./fixtures.js";
-import { learn, pickReference, stepForShare, targetAir, turnShare } from "../src/corners.js"; import { DEFAULT_PLAN } from "../src/plan.js";
+import { bestReference, learn, pickReference, stepForShare, targetAir, turnShare } from "../src/corners.js"; import { DEFAULT_PLAN } from "../src/plan.js";
 const bc3 = compact("gba-bc3-ghost"), ref = learn("ghost", bc3, only(events(bc3), "jump"), "150cc");
 const count = (v: { cue: string }[]) => v.reduce<Record<string, number>>((a, c) => ({ ...a, [c.cue]: (a[c.cue] ?? 0) + 1 }), {});
 
@@ -38,4 +38,15 @@ test("a Mach Bike ghost lends its corners to a Flame Runner, with slack and no j
   assert.equal(pickReference([mach], 22), mach); assert.equal(pickReference([mach], 5), null);
   assert.ok(lent && lent.jumps.length === 0 && mach.jumps.length > 0);
   for (const [k, v] of Object.entries(mach.need)) assert.equal(lent.need[Number(k)], Math.min(7, v + 1));
+});
+test("a Sneakster ghost lends its corners to a Spear and back, but neither trades with the tighter bikes", () => {
+  // Checks the matching only: these are the BC3 ghost's corners with the vehicle number changed, not Sneakster or Spear recordings
+  const as = (vehicle: number) => ({ ...ref, vehicle }), MACH = 22, FLAME = 23, SNEAKSTER = 31, SPEAR = 32;
+  assert.ok(Object.keys(ref.need).length > 0 && ref.jumps.length > 0);
+  for (const [ghost, you] of [[SNEAKSTER, SPEAR], [SPEAR, SNEAKSTER]]) {
+    const lent = bestReference([], you, as(ghost)); assert.ok(lent); assert.equal(lent.jumps.length, 0);
+    for (const [k, v] of Object.entries(ref.need)) assert.equal(lent.need[Number(k)], Math.min(7, v + 1));
+  }
+  for (const tight of [MACH, FLAME]) for (const wide of [SNEAKSTER, SPEAR]) { assert.equal(pickReference([as(tight)], wide), null); assert.equal(pickReference([as(wide)], tight), null); }
+  const own = as(SPEAR); assert.equal(pickReference([as(SNEAKSTER), own], SPEAR), own);   // your own bike still wins
 });
