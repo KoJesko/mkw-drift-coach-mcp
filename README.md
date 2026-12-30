@@ -13,6 +13,8 @@ An MCP server that coaches your Mario Kart Wii driving **while you drive**: soft
 
 **Using it on CTGP Revolution (CTGP-R) is prohibited.** That covers every mode, online and offline, including practice. CTGP is where world records are set, and those times need to be trusted. A coach giving live cues has no place there.
 
+It does not run on CTGP today, so you would have to port it first. That means reading this section, doing weeks of memory reverse engineering, and breaking the license, all to get told when to let go of a drift. At that point you have put in more work than learning the drift would have taken, and you are still an asshole.
+
 It gives live audio cues while you drive, so do not assume it is allowed. Before using it for a leaderboard time, a speedrun or a tournament, check the rules or ask a moderator. If it is not allowed, turn it off. It never drives for you or changes the game, and it stays silent in online races. Contributions have to follow the same rules: see the [fair play rules](CONTRIBUTING.md#fair-play-rules).
 
 You are welcome to add and open PRs for other strats you find out about for coaching. AI development and debugging is encouraged in this repo, and should be used to help log strats you may not necessarily be able to do. See [CONTRIBUTING.md](CONTRIBUTING.md) for how.
