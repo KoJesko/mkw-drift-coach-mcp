@@ -11,7 +11,7 @@ An MCP server that coaches your Mario Kart Wii driving **while you drive**: soft
 - **Practice**, to learn a track, a line or a technique.
 - **As an alternative to an alignment ghost**, in runs where the rules allow one.
 
-**Using it on CTGP Revolution (CTGP-R) is prohibited.** That covers every mode, online and offline, including practice.
+**Using it on CTGP Revolution (CTGP-R) is prohibited.** That covers every mode, online and offline, including practice. CTGP is where world records are set, and those times need to be trusted. A coach giving live cues has no place there.
 
 It gives live audio cues while you drive, so do not assume it is allowed. Before using it for a leaderboard time, a speedrun or a tournament, check the rules or ask a moderator. If it is not allowed, turn it off. It never drives for you or changes the game, and it stays silent in online races. Contributions have to follow the same rules: see the [fair play rules](CONTRIBUTING.md#fair-play-rules).
 
