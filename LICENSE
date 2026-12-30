@@ -1,6 +1,6 @@
-MKW Drift Coach License (MIT with a no-cheating condition)
+MKW Drift Coach License (MIT with no-cheating and no-CTGP conditions)
 
-This is the MIT License with one added condition. It is not the MIT License.
+This is the MIT License with two added conditions. It is not the MIT License.
 
 Copyright (c) 2026 Ari Kotler
 
@@ -27,7 +27,11 @@ Cheating means:
    Using it to practice offline is not cheating. Neither is using it as an
    alternative to an alignment ghost where the rules allow that.
 
-   The rights granted above end for anyone who breaks this condition.
+3. The Software, and any modified version of it, may not be used with CTGP
+Revolution (CTGP-R), in any version of it or any game mode. This applies online
+and offline, and it includes practice. Nothing in condition 2 allows it.
+
+The rights granted above end for anyone who breaks condition 2 or 3.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

@@ -11,11 +11,13 @@ An MCP server that coaches your Mario Kart Wii driving **while you drive**: soft
 - **Practice**, to learn a track, a line or a technique.
 - **As an alternative to an alignment ghost**, in runs where the rules allow one.
 
+**Using it on CTGP Revolution (CTGP-R) is prohibited.** That covers every mode, online and offline, including practice.
+
 It gives live audio cues while you drive, so do not assume it is allowed. Before using it for a leaderboard time, a speedrun or a tournament, check the rules or ask a moderator. If it is not allowed, turn it off. It never drives for you or changes the game, and it stays silent in online races. Contributions have to follow the same rules: see the [fair play rules](CONTRIBUTING.md#fair-play-rules).
 
 You are welcome to add and open PRs for other strats you find out about for coaching. AI development and debugging is encouraged in this repo, and should be used to help log strats you may not necessarily be able to do. See [CONTRIBUTING.md](CONTRIBUTING.md) for how.
 
-The license requires this too: using this project to cheat breaks its terms.
+The license requires this too: using this project to cheat, or using it on CTGP, breaks its terms.
 
 If people abuse this MCP, **I will remove it from GitHub.** Please do not ruin that for me trying to help others play better. Using this is for teaching, not abusing the system.
 
@@ -93,4 +95,4 @@ Race a ghost, or watch its replay, with the coach running. After one full lap th
 
 ## License
 
-[MKW Drift Coach License](LICENSE): the MIT License plus a condition that it may not be used to cheat. That makes it a custom license, not MIT.
+[MKW Drift Coach License](LICENSE): the MIT License plus two conditions: it may not be used to cheat, and it may not be used on CTGP Revolution. That makes it a custom license, not MIT.

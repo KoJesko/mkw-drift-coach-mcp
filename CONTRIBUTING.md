@@ -70,4 +70,4 @@ AI development and debugging is encouraged here, including for logging strats yo
 - [ ] It says which track, vehicle and speed class it was tested on, and what was not tested
 - [ ] There are no personal paths, names or accounts in the files
 
-Contributions are released under the [MKW Drift Coach License](LICENSE): MIT with a no-cheating condition.
+Contributions are released under the [MKW Drift Coach License](LICENSE): MIT with no-cheating and no-CTGP conditions.
